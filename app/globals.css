@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --crema: #F7EFE1;
+  --petroleo: #063B3A;
+  --aji: #EFA00B;
+  --rocoto: #E0492A;
+  --tinta: #14120E;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--crema);
+  color: var(--tinta);
+  font-family: var(--font-onest), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* clip (no "hidden") — hidden crea un contenedor de scroll que rompe a Lenis */
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--aji);
+  color: var(--tinta);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Tipografía utilitaria */
+.font-display {
+  font-family: var(--font-young), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-spline), ui-monospace, monospace;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Grano sutil sobre fondos claros */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Textura de papel sillar */
+.paper {
+  background-color: var(--crema);
+  background-image:
+    radial-gradient(circle at 20% 12%, rgba(239, 160, 11, 0.06), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(6, 59, 58, 0.05), transparent 46%);
+}
+
+/* Pizarra */
+.chalk {
+  background-color: #10201d;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.04), transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.03), transparent 40%);
+}
+
+.chalk-text {
+  font-family: var(--font-young), Georgia, serif;
+  color: #efe9dc;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Divisor punteado tipo carta */
+.dotline {
+  border-bottom: 2px dotted rgba(20, 18, 14, 0.28);
+}
+
+/* Botón magnético base */
+.btn-fill {
+  background-color: var(--tinta);
+  color: var(--crema);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.btn-fill:hover {
+  background-color: var(--petroleo);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eadfca;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b7a789;
+  border-radius: 99px;
+}
+
+/* clip helper para revelados */
+.clip-hidden {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Perspectiva compartida */
+.persp {
+  perspective: 1400px;
+}
+
+.preserve3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheen-x,
+  .animate-marquee-x,
+  .animate-pin-pulse,
+  .animate-steam-rise,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
